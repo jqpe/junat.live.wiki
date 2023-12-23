@@ -1,0 +1,14 @@
+## Continuous integration
+
+All pull requests run unit, integration and e2e tests. Currently end to end tests use a headless chromium to run Storybook tests. Static checks (linting and type validation) and aforementioned hard tests need to pass before merging to main is possible. The continuous integration may be bypassed by adding `skip-ci` label to a pull request, for example when updating README or other code that does not affect the code performance.
+
+## Continuous delivery
+
+Junat.live deploys to production on pushes to the `main` branch. This branch is protected and can only be merged to, no direct pushes are allowed, even for maintainers. Preview deployments currently require `vercel-deploy` to be included in a commit message; this is to reduce deployments and make them explicit over implicit.
+
+Turborepo is used to dramatically improve build times as builds can be smartly cached. For example, packages in the `packages/` directly often will be served from cache instead of being downloaded. Tests can be cached as well.
+
+The Vercel cancelled build step looks like below:
+```sh
+[ "$VERCEL_ENV" == "production" ] || [ "$(git log -1 --pretty=%B | cat)" == "vercel-deploy" ]
+```
