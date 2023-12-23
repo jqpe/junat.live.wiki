@@ -10,5 +10,8 @@ Turborepo is used to dramatically improve build times as builds can be smartly c
 
 The Vercel cancelled build step looks like below:
 ```sh
-[ "$VERCEL_ENV" == "production" ] || [ "$(git log -1 --pretty=%B | cat)" == "vercel-deploy" ]
+ ! [[ "$VERCEL_ENV" == "production" || "$(git log -1 --pretty=%B | cat)" == "vercel-deploy" ]]
 ```
+
+Exit code 1 means a new deployment should be issued, while 0 means the build can be ignored. 
+
