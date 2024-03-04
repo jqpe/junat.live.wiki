@@ -13,5 +13,5 @@ The Vercel build condition looks like below:
  ! [[ "$VERCEL_ENV" == "production" || "$(git log -1 --pretty=%B | cat)" == "vercel-deploy" ]]
 ```
 
-Exit code 1 means a new deployment should be issued, while 0 means the build can be ignored. There are currently no preview builds for Storybook, instead a rebuild only occurs when deploying.
+Exit code 1 means a new deployment should be issued, while 0 means the build can be ignored. There are currently no preview builds for Storybook, instead a rebuild only occurs when deploying to production.
 
