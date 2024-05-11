@@ -10,8 +10,8 @@ Turborepo is used to dramatically improve build times as builds can be smartly c
 
 The Vercel build condition looks like below:
 ```sh
- ! [[ "$VERCEL_ENV" == "production" || "$(git log -1 --pretty=%B | cat)" == "vercel-deploy" ]]
+[[ "$VERCEL_ENV" == "production" || "$(git log -1 --pretty=%B)" == "vercel-deploy" ]] && npx turbo-ignore
 ```
 
-Exit code 1 means a new deployment should be issued, while 0 means the build can be ignored. There are currently no preview builds for Storybook, instead a rebuild only occurs when deploying to production.
+Exit code 1 means a new deployment should be issued, while 0 means the build can be ignored. There are currently no preview builds for Storybook, instead a rebuild only occurs when deploying to production.`turbo-ignore` returns 0 if there are no changes and 1 if there are changes.
 
