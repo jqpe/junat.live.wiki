@@ -13,5 +13,21 @@ The Vercel build condition looks like below:
 if [[ "$VERCEL_ENV" == "production" || "$(git log -1 --pretty=%B)" == "vercel-deploy" ]]; then npx turbo-ignore site; fi
 ```
 
-Exit code 1 means a new deployment should be issued, while 0 means the build can be ignored. There are currently no preview builds for Storybook, instead a rebuild only occurs when deploying to production.`turbo-ignore` returns 0 if there are no changes and 1 if there are changes.
+Exit code 1 means a new deployment should be issued, while 0 means the build can be ignored. `turbo-ignore` returns 0 if there are no changes and 1 if there are changes. Here's an example of a change that did not affect site's dependencies, meaning production build was skipped:
+
+```sh
+# ...
+[17:42:13.449] Running "if [[ "$VERCEL_ENV" == "production" || "$(git log -1 --pretty=%B)" == "vercel-deploy" ]]; then npx turbo-ignore site; fi"
+[17:42:17.333] npm WARN exec The following package was not found and will be installed: turbo-ignore@1.13.3
+[17:42:18.543] ≫   Using Turborepo to determine if this project is affected by the commit...
+[17:42:18.543] 
+[17:42:18.569] ≫   Using "site" as workspace from arguments
+[17:42:18.569] ≫   Using "build" as the task from the arguments
+[17:42:18.583] ≫   Found previous deployment ("bd32e86b9fcd04349f44f3972e1b0e374a169500") for "site" on branch "main"
+[17:42:18.584] ≫   Analyzing results of `npx turbo run "build" --filter="site...[bd32e86b9fcd04349f44f3972e1b0e374a169500]" --dry=json`
+[17:42:26.008] ≫   This project and its dependencies are not affected
+[17:42:26.009] ⏭ Ignoring the change
+[17:42:26.029] The Deployment has been canceled as a result of running the command defined in the "Ignored Build Step" setting.
+[17:42:29.839] 
+```
 
