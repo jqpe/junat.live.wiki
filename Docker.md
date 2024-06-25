@@ -7,7 +7,6 @@ doppler run -- docker build \
   -t junat-live -f site/Dockerfile .
 ```
 
-You can quickly build the required services with Docker compose:
 ```sh
-doppler run -- docker compose up 
+docker compose up 
 ```
