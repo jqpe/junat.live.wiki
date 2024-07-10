@@ -6,7 +6,7 @@ All pull requests run unit, integration and e2e tests. Currently end to end test
 
 Junat.live deploys to production on pushes to the `main` branch. This branch is protected and can only be merged to, no direct pushes are allowed, even for maintainers. Preview deployments currently require `vercel-deploy` to be included in a commit message; this is to reduce deployments and make them explicit over implicit. Note however that when the pull request is first opened no preview deployments are made (whether vercel-deploy is defined or not).
 
-Turborepo is used to dramatically improve build times as builds can be smartly cached. For example, packages in the `packages/` directly often will be served from cache instead of being recompiled. Tests can be cached as well.
+Turborepo is used to dramatically improve build times as builds can be smartly cached. For example, packages in the `packages/` directory are often served from cache. Tests can be cached as well.
 
 The Vercel build condition looks like below:
 ```sh
