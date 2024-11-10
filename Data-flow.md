@@ -1,0 +1,4 @@
+![trains](https://github.com/user-attachments/assets/c9bcfc62-4cd8-425e-a84c-7c02597811e2)
+
+This logic applies for both station view and single train view. Directly mutating the cache is not ideal, but works really well, because it can adapt to different types of queries (e.g. [filtered trains](https://github.com/jqpe/junat.live/blob/28c51443998679920e2322845574d56b529ab863/packages/react-hooks/src/digitraffic/use_live_trains.ts)) There have been some instances of the MQTT client not connecting (especially on Safari), so it should be treated as a progressive enhancement rather than a moving piece of the machine. The single point of failure is the trains query, which is acceptable, because without Digitraffic data the service is not expected to work. Stations are CacheFirst for 15 days (service worker) so the metadata endpoint not working is not a comparable concern.
+
