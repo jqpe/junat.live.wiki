@@ -1,6 +1,9 @@
 Only Unix-like operating systems are tested and you might have difficulties with using Windows out-of-the-box. Aside from environment variables setup, all other configuration is optional, but recommended.
 
-## .env
+## Environment variables
+
+> [!IMPORTANT]
+> The build environment does not support storing environment variables in a file, use a tool to inject secrets or `export SECRET=`
 
 Required for development:
 
