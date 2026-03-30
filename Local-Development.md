@@ -5,17 +5,31 @@ Only Unix-like operating systems are tested and you might have difficulties with
 > [!IMPORTANT]
 > The build environment does not support storing environment variables in a file, use a tool to inject secrets or `export SECRET=`
 
-Required for development:
+You need to create a [Digitransit API key](https://digitransit.fi/en/developers/api-registration/), the API is used on @junat/graphql builds to keep GraphQL schema in sync.
+
+### Required for development:
 
 ```
 DIGITRANSIT_KEY=https://digitransit.fi/en/developers/api-registration/
 NEXT_PUBLIC_DIGITRANSIT_KEY=https://digitransit.fi/en/developers/api-registration/
 ```
 
-Required for production (dev-inclusive):
+### Required for production:
 
-```
+Includes all environment variables used in development.
+
+```sh
 NEXT_PUBLIC_SENTRY_DSN=
+# Doesn't crash and burn but recommended.
+SENTRY_AUTH_TOKEN=
+SENTRY_ORG=
+SENTRY_PROJECT=
+
+# Depends on your deployment strategy, you might need to modify production.yml workflow.
+VPS_HOST=
+VPS_KEY=
+VPS_USERNAME=
+
 ```
 
 ## GraphQL extension setup
